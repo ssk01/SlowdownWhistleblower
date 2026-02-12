@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slowdown Whistleblower - 变慢吹哨人</title>
+  <link rel="stylesheet" href="stats.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 Slowdown Whistleblower</h1>
+      <p style="font-size: 14px; color: #7f8c8d; margin: -10px 0 15px 0;">变慢吹哨人 - 证明变慢不是错觉</p>
+      <div class="controls">
+        <label>
+          数据保留时间：
+          <select id="retentionDays">
+            <option value="7">7天</option>
+            <option value="14">14天</option>
+            <option value="30">30天</option>
+            <option value="90">90天</option>
+            <option value="180">180天</option>
+            <option value="365" selected>1年</option>
+          </select>
+        </label>
+        <label>
+          最大记录数：
+          <select id="maxRecords">
+            <option value="10000">1万</option>
+            <option value="50000">5万</option>
+            <option value="100000">10万</option>
+            <option value="500000">50万</option>
+            <option value="1000000">100万</option>
+            <option value="5000000">500万</option>
+            <option value="10000000">1000万</option>
+            <option value="100000000" selected>1亿</option>
+          </select>
+        </label>
+        <label>
+          <input type="checkbox" id="ignoreQuery" checked>
+          忽略 URL 查询参数
+        </label>
+        <button id="clearData">清空所有数据</button>
+        <button id="exportData">导出数据</button>
+        <button id="showAllUrls">显示所有 URL</button>
+        <button id="resetSettings">重置为默认设置</button>
+      </div>
+    </header>
+
+    <div class="stats-summary">
+      <div class="stat-card">
+        <h3>总请求数</h3>
+        <div class="stat-value" id="totalRequests">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>监控网站数</h3>
+        <div class="stat-value" id="totalDomains">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>监控 URL 数</h3>
+        <div class="stat-value" id="totalUrls">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>中位数耗时</h3>
+        <div class="stat-value" id="medianDuration">0 ms</div>
+      </div>
+      <div class="stat-card">
+        <h3>数据时间范围</h3>
+        <div class="stat-value" id="dateRange">-</div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <input type="text" id="urlFilter" placeholder="搜索 URL...">
+      <select id="timeFilter">
+        <option value="24">最近24小时</option>
+        <option value="168">最近7天</option>
+        <option value="720">最近30天</option>
+        <option value="all" selected>所有时间</option>
+      </select>
+      <select id="sortBy">
+        <option value="requestCount" selected>按请求次数排序</option>
+        <option value="median">按中位数排序</option>
+        <option value="p50">按 P50 排序</option>
+        <option value="p90">按 P90 排序</option>
+        <option value="p99">按 P99 排序</option>
+      </select>
+    </div>
+
+    <div class="results">
+      <table id="statsTable">
+        <thead>
+          <tr>
+            <th>URL</th>
+            <th>类型</th>
+            <th>请求次数</th>
+            <th>中位数</th>
+            <th>P50</th>
+            <th>P90</th>
+            <th>P99</th>
+            <th>最近请求时间</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="statsTableBody">
+          <tr>
+            <td colspan="7" class="loading">加载中...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="chartContainer" style="display: none;">
+      <h2>性能趋势图</h2>
+      <canvas id="performanceChart"></canvas>
+    </div>
+  </div>
+
+  <!-- 详情模态窗口 -->
+  <div id="detailModal" class="modal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h2>URL 详情</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div id="detailContent"></div>
+        <div id="chartSection" style="margin-top: 20px;">
+          <h3 style="margin-bottom: 10px; color: #2c3e50;">耗时趋势图</h3>
+          <canvas id="detailChart"></canvas>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="copyDetails">复制详情</button>
+        <button id="closeModal">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="chart.umd.js"></script>
+  <script src="chartjs-adapter-date-fns.bundle.js"></script>
+  <script src="stats.js"></script>
+</body>
+</html>

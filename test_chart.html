@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>图表测试</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    #testChart {
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>图表测试页面</h1>
+  <p>用于测试 Chart.js 是否正常工作</p>
+
+  <button id="btnGenerateTest">生成测试数据并绘制图表</button>
+  <button id="btnCheckLibs">检查库加载状态</button>
+
+  <div id="status"></div>
+
+  <canvas id="testChart" width="800" height="400"></canvas>
+
+  <script src="chart.umd.js"></script>
+  <script src="chartjs-adapter-date-fns.bundle.js"></script>
+  <script src="test_chart.js"></script>
+</body>
+</html>
